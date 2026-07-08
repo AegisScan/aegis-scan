@@ -1,0 +1,10 @@
+# Drop this into your repo's .pre-commit-config.yaml (or merge with an existing one)
+# Requires: npm install -g aegis-scan   (or npx aegis-scan)
+repos:
+  - repo: local
+    hooks:
+      - id: aegis-scan
+        name: aegis-scan (secrets, deps, hallucinated packages)
+        entry: npx aegis-scan --fail-on high
+        language: system
+        pass_filenames: false
