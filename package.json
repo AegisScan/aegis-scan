@@ -4,7 +4,7 @@
   "description": "Fast, local, no-cloud security scanner for secrets, vulnerable dependencies, and AI-hallucinated (slopsquatted) packages. Runs as a CLI, pre-commit hook, or CI step.",
   "type": "module",
   "bin": {
-    "aegis-scan": "./dist/index.js"
+    "aegis-scan": "dist/index.js"
   },
   "main": "dist/index.js",
   "files": [
