@@ -9,11 +9,11 @@ import { loadConfig, isAllowed } from "./utils/config.js";
 const program = new Command();
 
 program
-  .name("aegis-scan")
+  .name("soloshield")
   .description(
     "Local, offline-first security scanner: hardcoded secrets, vulnerable dependencies, and AI-hallucinated/typosquatted packages. No account, no cloud upload."
   )
-  .version("0.1.0")
+  .version("0.2.0")
   .argument("[dir]", "directory to scan", ".")
   .option("--no-deps", "skip dependency/registry checks (fully offline mode)")
   .option("--json", "output findings as JSON instead of human-readable text")
@@ -27,7 +27,7 @@ program
     const failThreshold = severityRank[options.failOn as keyof typeof severityRank] ?? 2;
 
     if (!options.json) {
-      console.log(chalk.bold(`\n🛡  aegis-scan v0.1.0 — scanning ${dir}\n`));
+      console.log(chalk.bold(`\n🛡  soloshield v0.2.0 — scanning ${dir}\n`));
     }
 
     const config = await loadConfig(dir);

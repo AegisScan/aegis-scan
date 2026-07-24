@@ -1,8 +1,8 @@
-# aegis-scan
+# soloshield
 
 **The zero-account, single-binary security check for solo devs and small teams who don't want to run three tools or sign up for a platform.**
 
-Secrets scanning and supply-chain scanning are both well-served by mature tools — but they're separate tools, and the best ones increasingly assume you're a team with a dashboard budget. `aegis-scan` is different on purpose:
+Secrets scanning and supply-chain scanning are both well-served by mature tools — but they're separate tools, and the best ones increasingly assume you're a team with a dashboard budget. `soloshield` is different on purpose:
 
 - **One binary, two checks.** Secrets *and* dependency supply-chain risk (hallucinated/typosquatted packages, known CVEs) in a single tool instead of running Gitleaks plus a separate supply-chain scanner.
 - **No account, ever.** Not "free tier" — there is no signup, no dashboard, no org to create. Point it at a directory and read the output.
@@ -13,7 +13,7 @@ Secrets scanning and supply-chain scanning are both well-served by mature tools 
 
 This is not trying to out-feature [Socket.dev](https://socket.dev) (behavioral analysis, npm-registry integration, built by a team with 1B+ monthly downloads of their own tools) or [Gitleaks](https://github.com/gitleaks/gitleaks)/[TruffleHog](https://github.com/trufflesecurity/trufflehog) (the mature, high-star standards for secrets alone). If you're a security team at a funded company, those are probably the better call, and running more than one layer is normal practice in this space.
 
-`aegis-scan` is for the gap underneath that: a solo developer or a two-person team who wants a real check before shipping AI-assisted code, without creating an account or reading a pricing page first. If that's not you, the bigger tools above are worth your time instead.
+`soloshield` is for the gap underneath that: a solo developer or a two-person team who wants a real check before shipping AI-assisted code, without creating an account or reading a pricing page first. If that's not you, the bigger tools above are worth your time instead.
 
 ## What it catches
 
@@ -62,15 +62,15 @@ node dist/index.js . --fail-on medium # stricter CI gate (default: high)
 ## Build the standalone binary
 
 ```bash
-./scripts/build-binary.sh aegis-scan-linux   # or aegis-scan-macos / aegis-scan.exe
-./dist-bundle/aegis-scan-linux .             # no node/npm required to run this
+./scripts/build-binary.sh soloshield-linux   # or soloshield-macos / soloshield.exe
+./dist-bundle/soloshield-linux .             # no node/npm required to run this
 ```
 
 Note: SEA does not cross-compile — run the build script on each target OS. Do not `strip` the resulting binary; it corrupts the embedded blob (confirmed by testing — this crashes with a segfault).
 
 Once published to npm, source install becomes:
 ```bash
-npx aegis-scan .
+npx soloshield .
 ```
 
 ## Config file (`.aegisrc.json`)
@@ -89,18 +89,18 @@ Drop this in your repo root to suppress specific known findings:
 ## Integration points
 
 - **Pre-commit**: see `.pre-commit-config.sample.yaml`
-- **CI (GitHub Actions)**: see `.github-workflow-sample/aegis-scan.yml`
+- **CI (GitHub Actions)**: see `.github-workflow-sample/soloshield.yml`
 - **Manual / any other CI**: just call the binary, check the exit code (`0` = pass, `1` = findings at or above `--fail-on` threshold)
 
 ## Design principles
 
 - **No SaaS.** No servers to run, no accounts, no telemetry. The only network calls are optional, explicit lookups to public registries (npm/PyPI) and OSV.dev for vulnerability data — skippable entirely with `--no-deps`.
-- **Fail-open on network issues.** If a registry is unreachable, aegis-scan won't falsely flag your dependencies as hallucinated — it reports what it can verify.
+- **Fail-open on network issues.** If a registry is unreachable, soloshield won't falsely flag your dependencies as hallucinated — it reports what it can verify.
 - **Low false-positive bias.** Placeholder detection, entropy checks, separator normalization, and `.gitignore` awareness keep noise down so CI gates stay usable rather than becoming background noise engineers learn to ignore.
 
 ## Roadmap (not yet built)
 
-- Publish to npm registry (`npx aegis-scan`) and set up cross-platform binary releases (GitHub Actions matrix build for Linux/macOS/Windows) — SEA does not cross-compile, so binaries must be built on each target OS
+- Publish to npm registry (`npx soloshield`) and set up cross-platform binary releases (GitHub Actions matrix build for Linux/macOS/Windows) — SEA does not cross-compile, so binaries must be built on each target OS
 - Expand popular-package seed list to a live top-N feed instead of the static seed list
 - Additional ecosystems (Go modules, Rust crates)
 - Baseline/diff mode: only fail on *new* findings vs. a committed baseline

@@ -9,7 +9,7 @@
 
 set -euo pipefail
 
-OUTPUT_NAME="${1:-aegis-scan-bin}"
+OUTPUT_NAME="${1:-soloshield-bin}"
 DIST_DIR="dist-bundle"
 
 echo "1/5 Building TypeScript..."
@@ -18,12 +18,12 @@ npm run build --silent
 echo "2/5 Bundling to single CJS file with esbuild..."
 mkdir -p "$DIST_DIR"
 npx esbuild src/index.ts --bundle --platform=node --target=node20 --format=cjs \
-  --outfile="$DIST_DIR/aegis-scan.cjs"
+  --outfile="$DIST_DIR/soloshield.cjs"
 
 echo "3/5 Generating SEA blob..."
 cat > sea-config.json << EOF
 {
-  "main": "$DIST_DIR/aegis-scan.cjs",
+  "main": "$DIST_DIR/soloshield.cjs",
   "output": "$DIST_DIR/sea-prep.blob",
   "disableExperimentalSEAWarning": true
 }

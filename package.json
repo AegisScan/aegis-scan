@@ -1,10 +1,10 @@
 {
-  "name": "aegis-scan",
+  "name": "soloshield",
   "version": "0.1.1",
   "description": "Fast, local, no-cloud security scanner for secrets, vulnerable dependencies, and AI-hallucinated (slopsquatted) packages. Runs as a CLI, pre-commit hook, or CI step.",
   "type": "module",
   "bin": {
-    "aegis-scan": "dist/index.js"
+    "soloshield": "dist/index.js"
   },
   "main": "dist/index.js",
   "files": [

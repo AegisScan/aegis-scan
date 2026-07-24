@@ -1,6 +1,6 @@
 # What a 30,000-file monorepo taught me about false positives
 
-I built [aegis-scan](https://github.com/AegisScan/aegis-scan), a small, zero-account CLI that checks for hardcoded secrets and dependency-related supply-chain risk — including "slopsquatting," where an AI coding assistant invents a plausible-looking package name that doesn't actually exist, which attackers then register on the real registry to serve malware.
+I built [soloshield](https://github.com/AegisScan/soloshield), a small, zero-account CLI that checks for hardcoded secrets and dependency-related supply-chain risk — including "slopsquatting," where an AI coding assistant invents a plausible-looking package name that doesn't actually exist, which attackers then register on the real registry to serve malware.
 
 It worked fine on clean, well-known repos like Express and Flask. Then I pointed it at Next.js's actual monorepo — about 30,000 files, 616 separate package.json files — and it fell over in four distinct, instructive ways. This is what broke, and what actually fixed it.
 
@@ -38,4 +38,4 @@ None of these bugs showed up on the smaller, cleaner repos I tested first. They 
 
 ---
 
-aegis-scan is free, open source, and installable with npx aegis-scan . — no account required. Code and issues at github.com/AegisScan/aegis-scan.
+soloshield is free, open source, and installable with npx soloshield . — no account required. Code and issues at github.com/AegisScan/soloshield.

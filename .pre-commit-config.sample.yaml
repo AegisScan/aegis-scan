@@ -1,10 +1,10 @@
 # Drop this into your repo's .pre-commit-config.yaml (or merge with an existing one)
-# Requires: npm install -g aegis-scan   (or npx aegis-scan)
+# Requires: npm install -g soloshield   (or npx soloshield)
 repos:
   - repo: local
     hooks:
-      - id: aegis-scan
-        name: aegis-scan (secrets, deps, hallucinated packages)
-        entry: npx aegis-scan --fail-on high
+      - id: soloshield
+        name: soloshield (secrets, deps, hallucinated packages)
+        entry: npx soloshield --fail-on high
         language: system
         pass_filenames: false
